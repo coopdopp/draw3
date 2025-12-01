@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two Pixel Canvases</title>
+    <style>
+        body {
+            background-color: #000; /* optional */
+        }
+        canvas {
+            background-color: black;
+            border: 1px solid #000;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- First canvas: horizontal red pixel line -->
+<canvas id="canvasTop" width="400" height="400"></canvas>
+
+<!-- Second canvas: vertical red pixel line -->
+<canvas id="canvasLeft" width="400" height="400"></canvas>
+
+<script>
+    // -------- Canvas 1: horizontal line --------
+    const canvasTop = document.getElementById("canvasTop");
+    const ctxTop = canvasTop.getContext("2d");
+
+    const pixelSize = 20;
+    const gap = 5;
+
+    let x = 0;
+    while (x + pixelSize <= canvasTop.width) {
+        ctxTop.fillStyle = "red";
+        ctxTop.fillRect(x, 0, pixelSize, pixelSize);
+        x += pixelSize + gap;
+    }
+
+    // -------- Canvas 2: vertical line --------
+    const canvasLeft = document.getElementById("canvasLeft");
+    const ctxLeft = canvasLeft.getContext("2d");
+
+    let y = 0;
+    while (y + pixelSize <= canvasLeft.height) {
+        ctxLeft.fillStyle = "red";
+        ctxLeft.fillRect(0, y, pixelSize, pixelSize);
+        y += pixelSize + gap;
+    }
+</script>
+
+</body>
+</html>
